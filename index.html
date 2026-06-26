@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>☕ COFFEE SHOP</h1>
+    <h3>Order & Billing System</h3>
+
+    <!-- Bill Details -->
+    <div class="top">
+
+        <div class="box">
+            <label>Bill No</label>
+            <input type="text" id="billNo" readonly>
+        </div>
+
+        <div class="box">
+            <label>Date & Time</label>
+            <input type="text" id="dateTime" readonly>
+        </div>
+
+    </div>
+
+    <!-- Order Section -->
+    <div class="order">
+
+        <select id="item">
+
+            <option value="">Select Item</option>
+
+            <option value="Espresso">Espresso</option>
+            <option value="Cappuccino">Cappuccino</option>
+            <option value="Latte">Latte</option>
+            <option value="Americano">Americano</option>
+            <option value="Mocha">Mocha</option>
+            <option value="Cold Coffee">Cold Coffee</option>
+            <option value="Tea">Tea</option>
+
+            <option value="Sandwich">Sandwich</option>
+            <option value="Burger">Burger</option>
+            <option value="French Fries">French Fries</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Cake">Cake</option>
+            <option value="Cookies">Cookies</option>
+
+        </select>
+
+        <input type="number"
+               id="qty"
+               placeholder="Quantity"
+               min="1">
+
+        <button onclick="addItem()">
+            ➕ Add Item
+        </button>
+
+    </div>
+
+    <!-- Bill Table -->
+
+    <table id="orderTable">
+
+        <thead>
+
+            <tr>
+
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+    <div class="total">
+
+        <h2 id="grandTotal">
+            Grand Total : ₹0
+        </h2>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <button onclick="removeItem()">
+            ❌ Remove Item
+        </button>
+
+        <button onclick="clearOrder()">
+            🗑 Clear Order
+        </button>
+
+        <button onclick="generateBill()">
+            🧾 Generate Bill
+        </button>
+
+        <button onclick="window.print()">
+            🖨 Print Bill
+        </button>
+
+        <button onclick="newCustomer()">
+            👤 New Customer
+        </button>
+
+    </div>
+
+    <!-- Receipt -->
+
+    <div id="receipt">
+
+        <pre>
+
+-----------------------------------------
+          ☕ COFFEE SHOP
+-----------------------------------------
+
+Bill No :
+
+Date :
+
+-----------------------------------------
+Item        Qty     Price      Total
+
+-----------------------------------------
+
+Grand Total :
+
+-----------------------------------------
+
+Thank You!
+Visit Again ☕
+
+        </pre>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
